@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "device-watcher",
-    "version": "2.15.18",
+    "version": "2.15.19",
     "news": {
+      "2.15.19": {
+        "en": "Fix hmiP mains-powered devices (lowBat val === null) being wrongly counted as battery devices (#716)\nAdd optional room, function and full path details to notification messages (#743)\nFix missing/inconsistent translations: typo key mismatch for \"Add adapter name in notifications\" causing untranslated label, and missing zh-cn/pl entries in lib/translations.js\nAdded the message \"help\": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help\nFix adapter update list not being refreshed when `admin.*.info.updatesJson` changes after adapter start\nadd https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nfix https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "de": "Fix, dass HMiP-Netzgeräte (LowBat val === Null) fälschlicherweise als Akkugeräte gezählt werden (#716)\nOptionale Raum-, Funktions- und Pfaddetails zu Hinweisen hinzufügen (#743)\nFehlende Übersetzungen korrigieren: Tippfehler bei „Add adapter name in notifications“, unübersetztes Label und fehlende zh-cn/pl-Einträge in lib/translations.js\nNachricht „help“ hinzugefügt: Beschreibung aller Nachrichten für KI-Agenten (z. B. pi-agent) und common.supportedMessages.Help\nFix, dass die Adapter-Liste nicht aktualisiert wird, wenn `admin.*.info.updatesJSON` nach Adapterstart\nund https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nfix https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "ru": "Исправлено, что устройства с питанием от сети HMIP (lowBat val === null) ошибочно считались аккумуляторными устройствами (#716)\nДобавляйте дополнительные сведения о помещении, функциях и полном пути к уведомлениям (#743)\nИсправление отсутствующих или несовместимых переводов: несоответствие клавиш при опечатке в поле «Добавить имя адаптера в уведомления» привело к непереведенной метке и отсутствию записей zh-cn/pl в файле lib/translations.js\nДобавлено сообщение «help»: описание всех сообщений для агентов искусственного интеллекта (например, pi-agent) и common.supportedMessages.help\nИсправить список обновлений адаптера, который не обновляется при изменении `admin.*.info.updatesJSON` после запуска адаптера\nдобавьте https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nисправить https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "pt": "Corrija dispositivos HMiP (LowBat val === null) sendo contados erroneamente como baterias (#716)\nAdicione detalhes opcionais de sala, função e caminho às notificações (#743)\nCorrija traduções ausentes/inconsistentes: erro de digitação em “Adicionar nome de adaptador em notificações” e falta de entradas zh-cn/pl em lib/translations.js\nAdicionou a mensagem “help”: uma descrição de todas as mensagens dos agentes de IA (p. ex. pi-agent) e common.supportedMessages.help\nCorrige a atualização da lista de adaptadores quando `admin.*.info.updatesJSON` muda após o início\ne https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nfixe https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "nl": "Herstellen dat apparaten met een hMIP-netvoeding (LowBat val === null) ten onrechte als batterijapparaten worden geteld (#716)\nVoeg optionele ruimte-, functie- en volledige padgegevens toe aan meldingsberichten (#743)\nOntbrekende/inconsistente vertalingen herstellen: typesleutel komt niet overeen voor „Adapternaam toevoegen aan meldingen” waardoor het label niet is vertaald, en zh-cn/pl-vermeldingen ontbreken in lib/translations.js\nHet bericht „help” toegevoegd: een beschrijving van alle berichten voor AI-agenten (bijv. pi-agent) en Common.SupportedMessages.help\nDe updatelijst van de adapter wordt niet vernieuwd wanneer `admin.*.info.updatesJSON` verandert nadat de adapter is gestart\nvoeg https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743 toe\nhttps://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716 repareren",
+        "fr": "Corriger les appareils HMiP alimentés par secteur (LowBat val === null) considérés à tort comme des piles (#716)\nAjouter la salle, la fonction et le chemin complet en option aux notifications (#743)\nCorriger les traductions manquantes ou incohérentes : faute de frappe pour « Ajouter le nom de l'adaptateur dans les notifications », libellé non traduit, et entrées zh-cn/pl manquantes dans lib/translations.js\nAjout du message « help » : description de tous les messages des agents IA (p.ex. pi-agent) et common.supportedMessages.help\nCorriger la liste des adaptateurs qui n'est pas actualisée lorsque `admin.*.info.updatesJson` change après le démarrage\najoutez https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nfix https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "it": "Correggere i dispositivi HMiP alimentati da rete (LowBat val === null) a batteria (#716)\nAggiungere spazio, funzione e percorso completo ai messaggi di notifica (#743)\nCorreggere traduzioni mancanti o incoerenti: etichetta non tradotta per «Aggiungi nome adattatore nelle notifiche» e voci zh-cn/pl mancanti in lib/translations.js\nAggiunto «help»: una descrizione di tutti i messaggi per gli agenti AI (ad es. pi-agent) e common.supportedmessages.help\nRisolto il problema se `admin.*.info.updatesJSON` cambia dopo l'avvio dell'adattatore\ne https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nhttps://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "es": "Corregir que los dispositivos HMiP de red (LowBat val === null) se contabilizaban erróneamente como baterías (#716)\nAñada detalles opcionales de habitación, función y ruta a los avisos (#743)\nCorregir traducciones faltantes o inconsistentes: no coinciden las de «Añadir el nombre del adaptador en las notificaciones», lo que hace que la etiqueta no se traduzca y falten entradas zh-cn/pl en lib/translations.js\nAñadió el mensaje «help»: una descripción de todos los mensajes de los agentes de IA (p. ej. pi-agent) y common.SupportedMessages.Help\nSe corrige que la lista de actualizaciones de adaptadores no se actualiza cuando `admin.*.info.updatesJSON` cambia al iniciar\nañadir https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\narreglar https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "pl": "Napraw urządzenia zasilane siecią HMiP (lowBat val === null) błędnie liczone jako urządzenia akumulatorowe (#716)\nDodaj opcjonalne szczegóły pokoju, funkcji i pełnej ścieżki do wiadomości powiadomień (#743)\nNapraw brakujące/niespójne tłumaczenia: niedopasowanie klucza literówki dla „Dodaj nazwę adaptera w powiadomieniach” powodujące nietłumaczoną etykietę i brakujące wpisy zh-cn/pl w lib/translations.js\nDodano komunikat „help”: opis wszystkich wiadomości dla agentów AI (np. pi-agent) oraz common.supportedMessages.help\nNapraw listę aktualizacji adaptera, która nie jest odświeżana, gdy `admin.*.info.updatesJSON` zmieni się po uruchomieniu adaptera\ndodaj https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nnaprawić https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "uk": "Виправлено помилку, що пристрої, що працюють від мережі HMiP (LowBat val === null), які помилково вважаються акумуляторними пристроями (#716)\nДодайте додаткову інформацію про кімнату, функції та повну інформацію про шлях до повідомлень сповіщень (#743)\nВиправлено відсутні/непослідовні переклади: невідповідність ключа помилки для «Додати ім'я адаптера в сповіщеннях», що спричиняє неперекладену мітку та відсутні записи zh-cn/pl у lib/translations.js\nДодано повідомлення «help»: опис всіх повідомлень для агентів AI (наприклад, pi-agent) та common.supportedMessages.help\nВиправлено, що список оновлень адаптера не оновлюється, коли `Admin.*.info.UpdateJson` змінюється після запуску адаптера\nдодати https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\nвиправлення https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716",
+        "zh-cn": "修复 HMiP 主电源供电的设备（LowBat val === null）被错误地计为电池设备的问题 (#716)\n在通知消息中添加可选的房间、功能和完整路径详细信息 (#743)\n修复翻译缺失/不一致的问题：“在通知中添加适配器名称” 的拼写键不匹配导致标签未翻译，以及 lib/translations.js 中缺少 zh-cn/pl 条目\n添加了 “帮助” 消息：对 AI 代理（例如 pi-agent）的所有消息的描述，以及 common.supportedMessages.Help\n修复了适配器启动后 `admin.*.info.updatesJSON` 发生更改时，适配器更新列表不会刷新的问题\n添加 https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743\n修复 https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716"
+      },
       "2.15.18": {
         "en": "Fix false WLED offline detection by applying the configured timeout only while the connection state is false.\nAdapter requires node.js >= 22.19.0 now\nDependencies have been updated\nfix message ([main] Pending rescan detected – Schleife wird wiederholt)\n(fix) Matter: TypeError 'endsWith' when no PowerSource battery state exists; detect BATTERY/LOWBAT under any endpoint (#733)",
         "de": "Fixieren Sie die falsche WLED-Offlineerkennung, indem Sie das Timeout nur bei falscher Verbindung anwenden.\nAdapter benötigt jetzt node.js >= 22.19.0\nAbhängigkeiten wurden aktualisiert\nFix message ([main] Pending Rescan detected — Schleife wird wiederholt)\n(fix) Problem: TypeError 'EndsWith' ohne PowerSource-Akku; erkennt BATTERY/LOWBAT an jedem Endpunkt (#733)",
@@ -80,19 +93,6 @@
         "pl": "fix hueExtended kontrola baterii",
         "uk": "fix hueExtended перевірка батареї",
         "zh-cn": "修复 hue 扩展电池检查"
-      },
-      "2.15.11": {
-        "en": "fix",
-        "de": "fix",
-        "ru": "fix",
-        "pt": "fix",
-        "nl": "fix",
-        "fr": "fix",
-        "it": "fix",
-        "es": "fix",
-        "pl": "fix",
-        "uk": "fix",
-        "zh-cn": "fix"
       }
     },
     "titleLang": {
@@ -279,6 +279,9 @@
     "instanceMatrix": "",
     "titleMatrix": "",
     "showAdapterNameinMsg": false,
+    "showRoomInMsg": false,
+    "showFunctionInMsg": false,
+    "showPathInMsg": false,
     "checkSendAdapterUpdateMsg": false,
     "tableBlacklist": [],
     "tableBlacklistInstances": [],

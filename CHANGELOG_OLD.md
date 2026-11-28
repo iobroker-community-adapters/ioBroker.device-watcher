@@ -411,6 +411,9 @@
 ### 0.0.2 (2022-06-05)
 
 -   Release for testing
+## 2.15.13 (2026-05-13)
+* (arteck) fix new devices
+
 ## 2.15.12 (2026-05-06)
 * (arteck) fix hueExtended battery check
 

@@ -315,6 +315,11 @@ class DeviceWatcher extends utils.Adapter {
                 break;
             }
 
+            // refresh room/function enum cache used for notification enrichment
+            if (this.config.showRoomInMsg || this.config.showFunctionInMsg) {
+                await tools.refreshEnumCache(this);
+            }
+
             // fill counts and lists of all selected adapter
             try {
                 // Erst alle Adapter-Daten sammeln, DANN einmal createLists aufrufen.
@@ -2531,6 +2536,30 @@ class DeviceWatcher extends utils.Adapter {
 
     /*---------- Notifications ----------*/
     /**
+     * Build an optional suffix with room, function and/or full path for a device,
+     * controlled by the showRoomInMsg / showFunctionInMsg / showPathInMsg settings.
+     * Helps to disambiguate notifications when the same device name exists multiple times.
+     *
+     * @param {object} objectData - device entry (needs Room/Function/Path)
+     */
+    getDeviceDetailSuffix(objectData) {
+        if (!objectData) {
+            return '';
+        }
+        const details = [];
+        if (this.config.showRoomInMsg && objectData.Room) {
+            details.push(`${translations.Room?.[this.config.userSelectedLanguage] || 'Room'}: ${objectData.Room}`);
+        }
+        if (this.config.showFunctionInMsg && objectData.Function) {
+            details.push(`${translations.Function?.[this.config.userSelectedLanguage] || 'Function'}: ${objectData.Function}`);
+        }
+        if (this.config.showPathInMsg && objectData.Path) {
+            details.push(`${translations.Path?.[this.config.userSelectedLanguage] || 'Path'}: ${objectData.Path}`);
+        }
+        return details.length ? ` [${details.join(' | ')}]` : '';
+    }
+
+    /**
      * Notifications on state changes
      *
      * @param {string} mainType
@@ -2564,25 +2593,25 @@ class DeviceWatcher extends utils.Adapter {
 
         switch (type) {
             case 'lowBatDevice':
-                message = `${translations.Device_low_bat_detected[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device} (${objectData.Battery})`;
+                message = `${translations.Device_low_bat_detected[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device} (${objectData.Battery})${this.getDeviceDetailSuffix(objectData)}`;
                 await setMessage(message);
                 break;
 
             case 'onlineStateDevice':
                 switch (objectData.Status) {
                     case 'Online':
-                        message = `${translations.Device_available_again[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device} (${objectData.LastContact})`;
+                        message = `${translations.Device_available_again[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device} (${objectData.LastContact})${this.getDeviceDetailSuffix(objectData)}`;
                         break;
 
                     case 'Offline':
-                        message = `${translations.Device_not_reachable[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device} (${objectData.LastContact})`;
+                        message = `${translations.Device_not_reachable[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device} (${objectData.LastContact})${this.getDeviceDetailSuffix(objectData)}`;
                         break;
                 }
                 await setMessage(message);
                 break;
 
             case 'updateDevice':
-                message = `${translations.Device_new_updates[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device}`;
+                message = `${translations.Device_new_updates[this.config.userSelectedLanguage]}: \n${adapterName} ${objectData.Device}${this.getDeviceDetailSuffix(objectData)}`;
                 await setMessage(message);
                 break;
 
@@ -2640,7 +2669,7 @@ class DeviceWatcher extends utils.Adapter {
                 if (this.blacklistNotify.includes(id.Path)) {
                     continue;
                 }
-                list += `\n${!this.config.showAdapterNameinMsg ? '' : `${id.Adapter}: `}${id[property1]}${property2 ? ` (${id[property2]})` : ''}`;
+                list += `\n${!this.config.showAdapterNameinMsg ? '' : `${id.Adapter}: `}${id[property1]}${property2 ? ` (${id[property2]})` : ''}${this.getDeviceDetailSuffix(id)}`;
             }
         };
 
