@@ -197,6 +197,7 @@ This adapter would not have been possible without the great work of Christian Be
 -->
 ### **WORK IN PROGRESS**
 - (GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+- (Brainbug01) Fix adapter update list not being refreshed when `admin.*.info.updatesJson` changes after adapter start
 
 ### 2.15.18 (2026-11-16)
 - (softwarecrash) Fix false WLED offline detection by applying the configured timeout only while the connection state is false.
