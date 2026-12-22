@@ -1135,6 +1135,12 @@ class DeviceWatcher extends utils.Adapter {
                     }
                     break;
                 }
+                case 'lupusec':
+                    // battery_ok: 0 = empty, 1 = ok
+                    if (deviceLowBatState === 0 || deviceLowBatState === false) {
+                        lowBatIndicator = true;
+                    }
+                    break;
                 default:
                     if (typeof deviceLowBatState === 'boolean' && deviceLowBatState === true) {
                         // true = low bat
