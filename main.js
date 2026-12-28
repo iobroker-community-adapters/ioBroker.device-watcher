@@ -2676,10 +2676,12 @@ class DeviceWatcher extends utils.Adapter {
         const processInstanceList = (instanceList, property) => {
             list = '';
             for (const id of instanceList) {
-                if (this.blacklistInstancesNotify.includes(id[translations['Instance'][this.config.userSelectedLanguage]])) {
+                // raw lists use fixed keys, user lists use translated ones
+                const instance = id.Instance ?? id[translations['Instance'][this.config.userSelectedLanguage]];
+                if (this.blacklistInstancesNotify.includes(instance)) {
                     continue;
                 }
-                list += `\n${id[translations['Instance'][this.config.userSelectedLanguage]]}${property ? `: ${id[property]}` : ''}`;
+                list += `\n${instance}${property ? `: ${id[property]}` : ''}`;
             }
         };
 

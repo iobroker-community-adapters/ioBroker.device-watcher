@@ -195,6 +195,9 @@ This adapter would not have been possible without the great work of Christian Be
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (rauljimm) Fix `undefined` instead of instance names, and ignored blacklist, in the scheduled message for instances with errors in German and other languages (#754)
+
 ### 2.15.19 (2026-11-28)
 - (copilot) Fix hmiP mains-powered devices (lowBat val === null) being wrongly counted as battery devices (#716)
 - (copilot) Add optional room, function and full path details to notification messages (#743)
