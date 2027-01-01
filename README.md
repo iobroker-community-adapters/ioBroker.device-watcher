@@ -193,6 +193,7 @@ This adapter would not have been possible without the great work of Christian Be
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.22.2 now
+- (Schimi1983) Netatmo devices are found with all versions of the netatmo adapter, incl. the renamed datapoints of 4.x and 5.x (#746)
 
 <!--
     Placeholder for the next version (at the beginning of the line):

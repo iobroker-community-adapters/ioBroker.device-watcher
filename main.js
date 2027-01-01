@@ -437,6 +437,17 @@ class DeviceWatcher extends utils.Adapter {
                     }
                 }
 
+                // netatmo 5.0.0 renames the main datapoint: search these devices again under the new name
+                let mainSelectorRemoved = false;
+                if (id.startsWith('netatmo.')) {
+                    for (const [key, device] of this.listAllDevicesRaw) {
+                        if (device.mainSelector === id) {
+                            this.listAllDevicesRaw.delete(key);
+                            mainSelectorRemoved = true;
+                        }
+                    }
+                }
+
                 //unsubscribe of Objects and states
                 this.unsubscribeForeignObjects(id);
                 this.unsubscribeForeignStates(id);
@@ -463,7 +474,10 @@ class DeviceWatcher extends utils.Adapter {
                 // without refreshing the derived lists/datapoints (deviceCounter, offlineDevices, ...)
                 // the deletion isn't reflected immediately and only shows up after the next
                 // scheduled refresh/rescan. So trigger the same update path used for dirty states.
-                if (removedSomething) {
+                if (mainSelectorRemoved) {
+                    this.log.info(`[onObjectChange] Main datapoint removed: ${id} – triggering rescan`);
+                    await this.main();
+                } else if (removedSomething) {
                     this.log.info(`[onObjectChange] Device/instance removed: ${id} – updating lists`);
 
                     if (this.processingLock) {
@@ -1532,7 +1546,7 @@ class DeviceWatcher extends utils.Adapter {
     }
 
     /**
-     * @param {string | string[]} id
+     * @param {string} id
      * @param {ioBroker.State} state
      */
     async renewDeviceData(id, state) {
@@ -1542,7 +1556,11 @@ class DeviceWatcher extends utils.Adapter {
         let isLowBatValue;
         let listDirty = false;
 
-        const deviceID = id.slice(0, id.lastIndexOf('.') + 1 - 1);
+        let deviceID = id.slice(0, id.lastIndexOf('.') + 1 - 1);
+        if (id.startsWith('netatmo.') && deviceID.endsWith('.info')) {
+            // netatmo >= 4.0.0: battery and signal are in the channel "info" of the device
+            deviceID = deviceID.slice(0, -'.info'.length);
+        }
         const deviceData = this.listAllDevicesRaw.get(deviceID);
 
         this.log.debug(`[renewDeviceData] - ${id}`);
